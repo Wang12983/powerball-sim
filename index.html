@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Powerball Simulator — Emotional Damage Edition</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="jackpot-hero" id="jackpot-hero" aria-live="polite">
+        <p class="jackpot-eyebrow">Simulated jackpot pool</p>
+        <p class="jackpot-amount" id="jackpot-pool-display">—</p>
+        <p class="jackpot-hint">Match 5 white balls + Powerball · Mock USD only · Rolls again after each draw</p>
+      </div>
+      <h1>Powerball <span class="sub">Simulator</span></h1>
+      <p class="tagline">
+        Pick numbers. Light money on fire. Pretend hope is a strategy. Now with
+        <strong>Power Play</strong> — because your bad odds deserved a multiplier.
+      </p>
+    </header>
+
+    <section class="panel ledger-panel" id="ledger-panel" aria-labelledby="ledger-heading">
+      <div class="ledger-head">
+        <h2 id="ledger-heading">Career ledger <span class="ledger-note">(saved in this browser)</span></h2>
+        <button type="button" class="btn ghost small" id="reset-ledger">Reset stats</button>
+      </div>
+      <div class="ledger-grid">
+        <div class="ledger-cell">
+          <span class="ledger-k">Total mock spent</span>
+          <span class="ledger-v" id="ledger-spent">$0</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-k">Total mock prizes</span>
+          <span class="ledger-v" id="ledger-won">$0</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-k">Net mock P&amp;L</span>
+          <span class="ledger-v" id="ledger-net">$0</span>
+        </div>
+        <div class="ledger-cell">
+          <span class="ledger-k">Draws</span>
+          <span class="ledger-v" id="ledger-draws">0</span>
+        </div>
+        <div class="ledger-cell wide">
+          <span class="ledger-k">Simulated jackpots hit</span>
+          <span class="ledger-v" id="ledger-jackpots">0</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel pick-panel" aria-labelledby="pick-heading">
+        <h2 id="pick-heading">Your ticket ($2)</h2>
+        <p class="hint">Choose <strong>five</strong> different white balls (1–69) and <strong>one</strong> red Powerball (1–26).</p>
+
+        <div class="row quick-row">
+          <button type="button" class="btn secondary" id="quick-pick">Quick Pick</button>
+          <button type="button" class="btn ghost" id="clear-pick">Clear</button>
+        </div>
+
+        <fieldset class="white-balls">
+          <legend>White balls</legend>
+          <div class="ball-grid" id="white-grid"></div>
+        </fieldset>
+
+        <fieldset class="red-ball">
+          <legend>Powerball</legend>
+          <div class="ball-grid red" id="red-grid"></div>
+        </fieldset>
+
+        <label class="pp-toggle">
+          <input type="checkbox" id="power-play" />
+          <span class="pp-label">
+            <strong>Power Play</strong> (+$1 mock dollars)
+            <small>Non-jackpot prizes get multiplied by a drawn factor (2×–10×).</small>
+          </span>
+        </label>
+
+        <button type="button" class="btn primary" id="draw-btn" disabled>
+          Draw winning numbers
+        </button>
+        <p class="fine-print">This is a parody simulator. No real tickets. No real money. Same emotional arc, though.</p>
+      </section>
+
+      <section class="panel result-panel" id="result-panel" hidden aria-live="polite">
+        <h2>Results</h2>
+        <div class="winning-row">
+          <span class="label">Winning white:</span>
+          <div class="balls" id="win-whites"></div>
+        </div>
+        <div class="winning-row">
+          <span class="label">Winning Powerball:</span>
+          <div class="balls" id="win-red"></div>
+        </div>
+        <div class="pp-result" id="pp-draw-row" hidden>
+          <span class="label">Power Play drawn:</span>
+          <strong id="pp-multiplier">—</strong>
+        </div>
+
+        <article class="verdict" id="verdict">
+          <p class="snark" id="snark-line"></p>
+          <p class="detail" id="match-detail"></p>
+          <p class="prize-line" id="prize-line"></p>
+          <p class="lifetime-snark" id="lifetime-snark" hidden></p>
+          <p class="coach-line" id="coach-line" hidden></p>
+        </article>
+
+        <button type="button" class="btn secondary" id="play-again">Another $2 fantasy</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Parody / educational. Not affiliated with Powerball or MUSL.</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
